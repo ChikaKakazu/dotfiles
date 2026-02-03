@@ -1,3 +1,7 @@
+-- tmuxと競合するため、ペイン操作はコメントアウト
+-- tmux側の設定ファイルで同様のキーバインドを設定
+
+
 local wezterm = require("wezterm")
 local act = wezterm.action
 
@@ -73,19 +77,19 @@ return {
     { key = "v", mods = "CTRL|SHIFT", action = act.PasteFrom("Clipboard") },
 
     -- Pane作成 leader + r or d
-    { key = "d", mods = "LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
-    { key = "r", mods = "LEADER", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+    -- { key = "d", mods = "LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
+    -- { key = "r", mods = "LEADER", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
     -- Paneを閉じる leader + x
-    { key = "x", mods = "LEADER", action = act({ CloseCurrentPane = { confirm = true } }) },
+    -- { key = "x", mods = "LEADER", action = act({ CloseCurrentPane = { confirm = true } }) },
     -- Pane移動 leader + hlkj
-    { key = "j", mods = "LEADER", action = act.ActivatePaneDirection("Left") },
-    { key = "l", mods = "LEADER", action = act.ActivatePaneDirection("Right") },
-    { key = "i", mods = "LEADER", action = act.ActivatePaneDirection("Up") },
-    { key = "k", mods = "LEADER", action = act.ActivatePaneDirection("Down") },
+    -- { key = "j", mods = "LEADER", action = act.ActivatePaneDirection("Left") },
+    -- { key = "l", mods = "LEADER", action = act.ActivatePaneDirection("Right") },
+    -- { key = "i", mods = "LEADER", action = act.ActivatePaneDirection("Up") },
+    -- { key = "k", mods = "LEADER", action = act.ActivatePaneDirection("Down") },
     -- Pane選択
-    { key = "[", mods = "CTRL|SHIFT", action = act.PaneSelect },
+    -- { key = "[", mods = "CTRL|SHIFT", action = act.PaneSelect },
     -- 選択中のPaneのみ表示
-    { key = "z", mods = "LEADER", action = act.TogglePaneZoomState },
+    -- { key = "z", mods = "LEADER", action = act.TogglePaneZoomState },
 
     -- フォントサイズ切替
     { key = "+", mods = "CTRL", action = act.IncreaseFontSize },
@@ -109,12 +113,12 @@ return {
     -- 設定再読み込み
     { key = "r", mods = "SHIFT|CTRL", action = act.ReloadConfiguration },
     -- キーテーブル用
-    { key = "s", mods = "LEADER", action = act.ActivateKeyTable({ name = "resize_pane", one_shot = false }) },
-    {
-      key = "a",
-      mods = "LEADER",
-      action = act.ActivateKeyTable({ name = "activate_pane", timeout_milliseconds = 1000 }),
-    },
+    -- { key = "s", mods = "LEADER", action = act.ActivateKeyTable({ name = "resize_pane", one_shot = false }) },
+    -- {
+    --   key = "a",
+    --   mods = "LEADER",
+    --   action = act.ActivateKeyTable({ name = "activate_pane", timeout_milliseconds = 1000 }),
+    -- },
   },
   -- キーテーブル
   -- https://wezfurlong.org/wezterm/config/key-tables.html
